@@ -74,7 +74,7 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
         [self refresh];
         if (_fresh) { [_window center]; _fresh=NO; }
     }
-    [NSApp activate];
+    [NSApp activateIgnoringOtherApps:YES];
     [_window deminiaturize:nil];
     [_window makeKeyAndOrderFront:nil];
 }

@@ -20,7 +20,7 @@ cp macos/Resources/Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 
 xcrun clang -fobjc-arc -fblocks -O2 -Wall -Wextra -Wno-unused-parameter -Werror=return-type \
-    -fvisibility=hidden -arch "$cpu" -mmacosx-version-min=14.0 -dynamiclib \
+    -fvisibility=hidden -arch "$cpu" -mmacosx-version-min=13.0 -dynamiclib \
     -install_name '@rpath/libPawApp.dylib' macos/Native/*.m \
     -framework Foundation -framework AppKit -framework CoreGraphics -framework QuartzCore -framework Carbon -framework AVFoundation \
     -framework ImageIO -framework UniformTypeIdentifiers \
