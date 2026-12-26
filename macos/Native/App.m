@@ -238,7 +238,7 @@ static OSStatus shortcutPressed(EventHandlerCallRef handler, EventRef event, voi
     NSMenuItem *top=[NSMenuItem new];
     [bar addItem:top];
     top.submenu=[[NSMenu alloc] initWithTitle:@"PawCursor"];
-    NSString *hide=[_model local:@"收起控制台|收起控制台|Close Studio|パネルを閉じる|패널 닫기"];
+    NSString *hide=[_model local:@"收起控制台|收起控制台|Close Studio|パネルを閉じる|패널 닫기|Đóng Studio"];
     NSMenuItem *close=[top.submenu addItemWithTitle:hide action:@selector(dismissMenu:) keyEquivalent:@"w"];
     close.target=self;
     [top.submenu addItemWithTitle:_model.words[@"quit"] action:@selector(terminate:) keyEquivalent:@"q"];

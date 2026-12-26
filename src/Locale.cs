@@ -3,7 +3,7 @@ using System.Globalization;
 
 sealed class Locale
 {
-    public static readonly string[] NativeNames = { "简体中文", "繁體中文", "English", "日本語", "한국어" };
+    public static readonly string[] NativeNames = { "简体中文", "繁體中文", "English", "日本語", "한국어", "Tiếng Việt" };
 
     public string TrayText;
     public string StudioTitle, StageTitle, HotkeyHint;
@@ -199,6 +199,43 @@ sealed class Locale
             Sizes = new[] { "작게", "보통", "크게" },
             StudioActions = new[] { "세수하기", "꾹꾹이", "점프 덮치기", "야옹", "왼발 펀치", "오른발 펀치", "양발 펀치", "구르기", "신난 회전", "어질 꽈당", "낮잠 자기", "기지개 기상" },
             QuickChips = new[] { "세수", "꾹꾹이", "3연타" }
+        },
+        // 5: Vietnamese (vi)
+        new Locale
+        {
+            TrayText = "PawCursor · Alt+P để mở bảng, nhấp đúp để thoát",
+            StudioTitle = "PawCursor Studio",
+            StageTitle = "Sân khấu trực tiếp",
+            HotkeyHint = "Nhấn Alt+P bất cứ lúc nào để mở/ẩn bảng. Đóng cửa sổ chỉ ẩn đi, thú cưng vẫn ở trên màn hình.",
+            TabLook = "Ngoại hình",
+            TabCursor = "Con trỏ",
+            TabActions = "Hành động",
+            TabSettings = "Cài đặt",
+            CoatSection = "Chọn bạn đồng hành",
+            RandomCoat = "Chọn ngẫu nhiên",
+            SizeSection = "Kích thước mèo",
+            CursorSection = "Đồ chơi con trỏ",
+            CursorSafeNote = "Tự khôi phục khi thoát",
+            CursorImport = "Nhập ảnh…",
+            LaserTrailLabel = "Vệt laser đỏ",
+            ToyReactionLabel = "Mèo tương tác đồ chơi",
+            CursorDialogTitle = "Chọn con trỏ tùy chỉnh (.cur / .ico / .png)",
+            VolumeSection = "Âm lượng hiệu ứng",
+            YarnLabel = "Hiện cuộn len khi kéo chuột",
+            CaptureHideLabel = "Ẩn thú cưng khi chụp / quay màn hình",
+            LanguageSection = "Ngôn ngữ giao diện",
+            Pause = "Tạm dừng",
+            Resume = "Tiếp tục",
+            Quit = "Thoát PawCursor",
+            Mute = "Tắt tiếng",
+            Timeout = "Hết thời gian khởi động",
+            RunningNote = "Đang đồng hành trên desktop",
+            PausedNote = "Đã tạm dừng",
+            Coats = new[] { "Mèo đen", "Mèo cam", "Mèo trắng tim xám", "Mèo tam thể", "Mỹ lông ngắn bạc", "Mèo mướp", "Mèo Xiêm", "Mèo bò sữa", "Mèo Ragdoll", "Anh lông ngắn xanh", "Vàng chuyển sắc", "Bạc chuyển sắc", "Gấu trúc đỏ", "Maine Coon Cameo" },
+            Cursors = new[] { "Mặc định hệ thống", "Tia laser đỏ", "Cá khô", "Cuộn len", "Lông vũ", "Chuột đồ chơi", "Ảnh tùy chỉnh" },
+            Sizes = new[] { "Nhỏ", "Vừa", "Lớn" },
+            StudioActions = new[] { "Rửa mặt", "Nhào bột", "Nhảy vồ", "Kêu meo", "Đấm chân trái", "Đấm chân phải", "Đấm hai chân", "Cuộn tròn", "Xoay vòng vui", "Chóng mặt ngã", "Ngủ trưa", "Vươn vai tỉnh dậy" },
+            QuickChips = new[] { "Rửa mặt", "Nhào bột", "Vồ 3 nhịp" }
         }
     };
 
@@ -225,6 +262,7 @@ sealed class Locale
         }
         if (String.Equals(two, "ja", StringComparison.OrdinalIgnoreCase)) return 3;
         if (String.Equals(two, "ko", StringComparison.OrdinalIgnoreCase)) return 4;
+        if (String.Equals(two, "vi", StringComparison.OrdinalIgnoreCase)) return 5;
         return 2;
     }
 

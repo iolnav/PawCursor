@@ -15,7 +15,7 @@
     <key>CFBundleLocalizations</key>
     <array>
         <string>zh-Hans</string><string>zh-Hant</string><string>en</string>
-        <string>ja</string><string>ko</string>
+        <string>ja</string><string>ko</string><string>vi</string>
     </array>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>

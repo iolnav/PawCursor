@@ -142,10 +142,10 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
     _stage.accessibilityLabel=W("preview");
     _badge.stringValue=_model.paused ? W("paused") :
         ([_model.live.values isEqual:_draft.values] ? W("live") : W("preview"));
-    if (_draft.kind==PCCat) _hint.stringValue=L("在上方点按试试拍爪，按住 ⌥ 点按可以双爪齐拍。|在上方點按試試拍爪，按住 ⌥ 點按可以雙爪齊拍。|Click above for a swat. Option-click for both paws.|上でクリックしてみよう。⌥ ＋クリックで両手。|위에서 클릭해 보세요. ⌥ 클릭은 양발이에요.");
+    if (_draft.kind==PCCat) _hint.stringValue=L("在上方点按试试拍爪，按住 ⌥ 点按可以双爪齐拍。|在上方點按試試拍爪，按住 ⌥ 點按可以雙爪齊拍。|Click above for a swat. Option-click for both paws.|上でクリックしてみよう。⌥ ＋クリックで両手。|위에서 클릭해 보세요. ⌥ 클릭은 양발이에요.|Nhấp vào phía trên để vỗ chân. Giữ ⌥ và nhấp để vỗ cả hai chân.");
     else if (_draft.kind==PCDuo) _hint.stringValue=W("duoTip");
-    else if (_draft.group) _hint.stringValue=L("按住 ⌥ 点按，五球就会朝着指针的方向接力跳。|按住 ⌥ 點按，五球就會朝著游標接力跳。|Option-click for a wave toward the pointer.|⌥ ＋クリックでポインタに向かってウェーブ。|⌥ 클릭으로 포인터 방향을 따라 파도타기.");
-    else _hint.stringValue=L("点一下跳起来，右键比心，按住 ⌥ 点按一起应援。|點一下跳起來，右鍵比心，按住 ⌥ 點按一起應援。|Click to hop, right-click for hearts, Option-click to cheer.|クリックでジャンプ、右でハート、⌥ で応援。|클릭으로 점프, 우클릭으로 하트, ⌥ 클릭으로 응원.");
+    else if (_draft.group) _hint.stringValue=L("按住 ⌥ 点按，五球就会朝着指针的方向接力跳。|按住 ⌥ 點按，五球就會朝著游標接力跳。|Option-click for a wave toward the pointer.|⌥ ＋クリックでポインタに向かってウェーブ。|⌥ 클릭으로 포인터 방향을 따라 파도타기.|Giữ ⌥ và nhấp để năm quả bóng nhảy nối tiếp về phía con trỏ.");
+    else _hint.stringValue=L("点一下跳起来，右键比心，按住 ⌥ 点按一起应援。|點一下跳起來，右鍵比心，按住 ⌥ 點按一起應援。|Click to hop, right-click for hearts, Option-click to cheer.|クリックでジャンプ、右でハート、⌥ で応援。|클릭으로 점프, 우클릭으로 하트, ⌥ 클릭으로 응원.|Nhấp để nhảy, chuột phải để thả tim, giữ ⌥ nhấp để cổ vũ.");
     _sizes.selectedSegment=_draft.size;
     [self updateVolume];
 }
@@ -212,7 +212,7 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
         [_page addSubview:art];
         NSTextField *title=PCLabel(_page,R(22,295,496,33),[_model name:_draft],22,NSFontWeightSemibold);
         title.alignment=NSTextAlignmentCenter;
-        NSTextField *details=footnote(_page,R(55,341,430,60),L("卜卜在前面跳，小猫在后面追。\n试试突然折返，看看谁会从谁的头顶跳过去。|卜卜在前面跳，小貓在後面追。\n試試突然折返，看看誰會從誰的頭頂跳過去。|Bubu leads, Siamese follows.\nChange direction for a little game of leapfrog.|ブブが跳ねて、ネコが追いかける。\n急に折り返してみよう。|앞서 뛰는 부부, 뒤따르는 고양이.\n갑자기 방향을 바꿔 보세요."));
+        NSTextField *details=footnote(_page,R(55,341,430,60),L("卜卜在前面跳，小猫在后面追。\n试试突然折返，看看谁会从谁的头顶跳过去。|卜卜在前面跳，小貓在後面追。\n試試突然折返，看看誰會從誰的頭頂跳過去。|Bubu leads, Siamese follows.\nChange direction for a little game of leapfrog.|ブブが跳ねて、ネコが追いかける。\n急に折り返してみよう。|앞서 뛰는 부부, 뒤따르는 고양이.\n갑자기 방향을 바꿔 보세요.|Bubu nhảy dẫn đầu, mèo Xiêm đuổi theo.\nThử đổi hướng đột ngột để xem màn nhảy qua đầu nhau."));
         details.alignment=NSTextAlignmentCenter;
         for (NSInteger i=0;i<2;i++) {
             PCChoice *b=PCButton(_page,R(65+i*209,416,201,48),W("figMove")[8+i],PCAction,self,@selector(play:),9+i);
@@ -249,8 +249,8 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
             placement.target=self; placement.action=@selector(placement:);
             placement.accessibilityLabel=W("place");
             [_page addSubview:placement];
-            _pinButton=PCButton(_page,R(391,520,128,38),L("3 秒后取点|3 秒後取點|Pin in 3s|3 秒後に固定|3초 후 고정"),PCQuiet,self,@selector(startPin:),0);
-            _pinButton.toolTip=L("也可以移到目标位置后按 F2|也可以移到目標位置後按 F2|Or move to the spot and press F2|ポインタを移動して F2|위치를 정하고 F2");
+            _pinButton=PCButton(_page,R(391,520,128,38),L("3 秒后取点|3 秒後取點|Pin in 3s|3 秒後に固定|3초 후 고정|Ghim sau 3s"),PCQuiet,self,@selector(startPin:),0);
+            _pinButton.toolTip=L("也可以移到目标位置后按 F2|也可以移到目標位置後按 F2|Or move to the spot and press F2|ポインタを移動して F2|위치를 정하고 F2|Hoặc di chuột đến vị trí rồi nhấn F2");
         } else {
             PCChoice *b=PCButton(_page,R(254,519,265,39),W("tabs")[1],PCQuiet,self,@selector(switchTab:),1);
             b.art=PCSymbol(@"sparkles",14);
@@ -319,7 +319,7 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
         n++;
     }
     PCLine(_page,22,512,496);
-    footnote(_page,R(24,531,492,43),L("点选动作即可预览。滚动鼠标滚轮或双指滑动，可以让伙伴翻滚。|點選動作即可預覽。捲動滑鼠滾輪或雙指滑動，可以讓夥伴翻滾。|Choose an action to preview. Scroll or swipe with two fingers to roll.|アクションを選んでプレビュー。スクロールや二本指で回転。|동작을 선택해 보세요. 스크롤하거나 두 손가락으로 쓸면 굴러요."));
+    footnote(_page,R(24,531,492,43),L("点选动作即可预览。滚动鼠标滚轮或双指滑动，可以让伙伴翻滚。|點選動作即可預覽。捲動滑鼠滾輪或雙指滑動，可以讓夥伴翻滾。|Choose an action to preview. Scroll or swipe with two fingers to roll.|アクションを選んでプレビュー。スクロールや二本指で回転。|동작을 선택해 보세요. 스크롤하거나 두 손가락으로 쓸면 굴러요.|Chọn hành động để xem trước. Cuộn chuột hoặc vuốt hai ngón để lăn."));
 }
 - (void)toggleRow:(NSString *)text at:(CGFloat)y value:(BOOL)on tag:(NSInteger)tag {
     PCLabel(_page,R(24,y+5,409,24),text,13,NSFontWeightMedium);
@@ -356,7 +356,7 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
         if (response!=NSModalResponseOK) return;
         if (![self.model importPNG:panel.URL]) {
             NSAlert *alert=[NSAlert new];
-            alert.messageText=[self.model local:@"无法读取这张 PNG 图片。|無法讀取這張 PNG 圖片。|Could not read this PNG file.|この PNG を読み込めません。|PNG를 읽을 수 없습니다."];
+            alert.messageText=[self.model local:@"无法读取这张 PNG 图片。|無法讀取這張 PNG 圖片。|Could not read this PNG file.|この PNG を読み込めません。|PNG를 읽을 수 없습니다.|Không thể đọc tệp PNG này."];
             [alert beginSheetModalForWindow:self.window completionHandler:nil];
             return;
         }
@@ -364,7 +364,7 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
     }];
 }
 - (void)toys {
-    footnote(_page,R(23,90,494,47),L("猫咪和小熊猫都能玩。小玩具跟在指针旁，系统箭头和点击位置保持原样。|貓咪和小貓熊都能玩。小玩具跟在游標旁，系統箭頭和點擊位置保持原樣。|Toys work with cats and the red panda. The pointer and click position stay unchanged.|猫とレッサーパンダ用。カーソルの横に表示され、クリック位置は変わりません。|고양이와 레서판다 전용입니다. 포인터와 클릭 위치는 그대로 유지됩니다."));
+    footnote(_page,R(23,90,494,47),L("猫咪和小熊猫都能玩。小玩具跟在指针旁，系统箭头和点击位置保持原样。|貓咪和小貓熊都能玩。小玩具跟在游標旁，系統箭頭和點擊位置保持原樣。|Toys work with cats and the red panda. The pointer and click position stay unchanged.|猫とレッサーパンダ用。カーソルの横に表示され、クリック位置は変わりません。|고양이와 레서판다 전용입니다. 포인터와 클릭 위치는 그대로 유지됩니다.|Dùng cho mèo và gấu trúc đỏ. Đồ chơi đi cạnh con trỏ, không đổi mũi tên hay vị trí nhấp."));
     for (NSInteger i=0;i<7;i++) {
         PCChoice *b=PCButton(_page,R(21+(i%4)*126,132+(i/4)*104,120,97),W("toy")[i],
             PCGallery,self,@selector(chooseToy:),i);
@@ -396,11 +396,11 @@ static NSTextField *footnote(NSView *parent, NSRect rect, NSString *text) {
     PCLine(_page,22,146,496);
     [self toggleRow:W("mute") at:165 value:_model.muted tag:4];
     footnote(_page,R(24,197,472,39),W("volumeTip"));
-    [self toggleRow:L("暂停桌面伙伴|暫停桌面夥伴|Pause desktop companion|デスクトップの仲間を一時停止|데스크톱 친구 일시정지") at:244 value:_model.paused tag:6];
-    [self toggleRow:L("用 ⌥ P 打开或收起控制台|用 ⌥ P 開啟或收起控制台|Toggle Studio with ⌥ P|⌥ P でパネルを開閉|⌥ P로 패널 열고 닫기") at:299 value:_model.shortcut tag:5];
+    [self toggleRow:L("暂停桌面伙伴|暫停桌面夥伴|Pause desktop companion|デスクトップの仲間を一時停止|데스크톱 친구 일시정지|Tạm dừng bạn đồng hành") at:244 value:_model.paused tag:6];
+    [self toggleRow:L("用 ⌥ P 打开或收起控制台|用 ⌥ P 開啟或收起控制台|Toggle Studio with ⌥ P|⌥ P でパネルを開閉|⌥ P로 패널 열고 닫기|Mở / ẩn Studio bằng ⌥ P") at:299 value:_model.shortcut tag:5];
     NSString *tip=_model.shortcut && !_model.hotkeyAvailable ?
-        L("快捷键被占用。可从菜单栏的爪印打开控制台。|快速鍵被占用。可從選單列的爪印開啟控制台。|Shortcut unavailable. Use the paw in the menu bar.|ショートカットは使用中です。メニューバーから開けます。|단축키 사용 중입니다. 메뉴 막대에서 열어 주세요.") :
-        L("从菜单栏的爪印可切换伙伴。按住 ⌥ 点按相当于点击中键。|從選單列的爪印可切換夥伴。按住 ⌥ 點按相當於中鍵。|Use the menu bar paw to switch. Option-click works like a middle click.|メニューバーの肉球で切り替え。⌥ ＋クリックは中クリックです。|메뉴 막대 발바닥으로 전환하세요. ⌥ 클릭은 가운데 클릭입니다.");
+        L("快捷键被占用。可从菜单栏的爪印打开控制台。|快速鍵被占用。可從選單列的爪印開啟控制台。|Shortcut unavailable. Use the paw in the menu bar.|ショートカットは使用中です。メニューバーから開けます。|단축키 사용 중입니다. 메뉴 막대에서 열어 주세요.|Phím tắt đang bị chiếm. Mở Studio từ biểu tượng dấu chân trên thanh menu.") :
+        L("从菜单栏的爪印可切换伙伴。按住 ⌥ 点按相当于点击中键。|從選單列的爪印可切換夥伴。按住 ⌥ 點按相當於中鍵。|Use the menu bar paw to switch. Option-click works like a middle click.|メニューバーの肉球で切り替え。⌥ ＋クリックは中クリックです。|메뉴 막대 발바닥으로 전환하세요. ⌥ 클릭은 가운데 클릭입니다.|Dùng dấu chân trên thanh menu để đổi bạn. Giữ ⌥ và nhấp tương đương nhấp chuột giữa.");
     footnote(_page,R(24,340,492,44),tip);
     PCLine(_page,22,399,496);
     NSImageView *icon=[NSImageView imageViewWithImage:[_model image:@"AppIcon"]];

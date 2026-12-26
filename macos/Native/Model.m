@@ -48,6 +48,7 @@ static NSInteger defaultLanguage(void) {
             [tag containsString:@"TW"] || [tag containsString:@"MO"] ? 1 : 0;
         if ([tag hasPrefix:@"ja"]) return 3;
         if ([tag hasPrefix:@"ko"]) return 4;
+        if ([tag hasPrefix:@"vi"]) return 5;
         if ([tag hasPrefix:@"en"]) return 2;
     }
     return 2;
@@ -68,10 +69,10 @@ static NSInteger defaultLanguage(void) {
         NSURL *file=[NSBundle.mainBundle URLForResource:@"Catalog" withExtension:@"json"];
         NSData *raw=file ? [NSData dataWithContentsOfURL:file] : nil;
         _data=raw ? [NSJSONSerialization JSONObjectWithData:raw options:0 error:nil] : nil;
-        if ([_data[@"locales"] count]!=5 || [_data[@"sounds"] count]!=16) return nil;
+        if ([_data[@"locales"] count]!=6 || [_data[@"sounds"] count]!=16) return nil;
         _images=[NSMutableDictionary dictionary];
         _firstLaunch=!v;
-        _language=integer(v[@"language"],0,4,testing ? 0 : defaultLanguage());
+        _language=integer(v[@"language"],0,5,testing ? 0 : defaultLanguage());
         _active=integer(v[@"active"],0,3,0);
         NSMutableArray *picks=[NSMutableArray array];
         _levels=[NSMutableArray array];
@@ -132,7 +133,7 @@ static NSInteger defaultLanguage(void) {
 - (NSDictionary *)words { return _data[@"locales"][_language]; }
 - (NSString *)local:(NSString *)pipe {
     NSArray *strings=[pipe componentsSeparatedByString:@"|"];
-    return strings.count==5 ? strings[_language] : strings.firstObject;
+    return strings.count==6 ? strings[_language] : strings.firstObject;
 }
 - (NSArray<NSString *> *)names:(NSInteger)kind {
     return self.words[@[@"cat",@"bubu",@"balls",@"duo"][kind]];
