@@ -3,7 +3,7 @@
 #import <ImageIO/ImageIO.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
-static const NSInteger counts[] = {14,23,16,1};
+static const NSInteger counts[] = {15,23,16,1};
 static NSInteger integer(id value, NSInteger low, NSInteger high, NSInteger fallback) {
     if (![value isKindOfClass:NSNumber.class]) return fallback;
     NSInteger v = [value integerValue];

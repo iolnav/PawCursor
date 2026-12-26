@@ -264,6 +264,7 @@ internal sealed partial class Cat
             return Velvet(baseColor,shade);
         }
         if(id==Yarn)return YarnPigment(qx,qy,qz,shade);
+        if(id==Gems)return Velvet(peach,shade);
         // Leg / Tip
         int leg=(id-Leg)&3;
         int lcol=fur;

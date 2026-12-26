@@ -96,7 +96,7 @@ static PCChoice *button(NSView *root, SEL sel, NSInteger tag) {
     step(15);
     check(PCSnapshot(ui.stage,@"00-stage.png"),@"standalone live stage");
     snap(@"01-cats");
-    check([model names:PCCat].count==14,@"pets gallery count");
+    check([model names:PCCat].count==15,@"pets gallery count");
     for (NSInteger idx=12;idx<=13;idx++) {
         PCChoice *pet=button(root,NSSelectorFromString(@"pick:"),idx);
         check(pet!=nil && pet.art.valid,@"new pet thumbnail");

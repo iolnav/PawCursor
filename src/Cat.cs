@@ -6,7 +6,7 @@ using System.Drawing.Drawing2D;
 // All dimensions are in model units. Projected joints carry depth as well as xy.
 internal sealed partial class Cat : IDisposable
 {
-    const int Trunk=1, Skull=2, Ear=3, Leg=4, Tip=8, Yarn=14, Tail=16;
+    const int Trunk=1, Skull=2, Ear=3, Leg=4, Tip=8, Yarn=14, Gems=15, Tail=16;
     const int Segments=26;
     readonly V[] paws=new V[4], knees=new V[4], tail=new V[Segments+1];
     readonly V[] mounts=new V[4], pawCenters=new V[4];
@@ -16,6 +16,7 @@ internal sealed partial class Cat : IDisposable
     Axes body,face;
     Posture p;
     int coat;
+    bool isCaTo;
     public V Grip { get { return (paws[0]+paws[1])*.5; } }
 
     V Place(V q)
@@ -294,6 +295,12 @@ internal sealed partial class Cat : IDisposable
     {
         for(int i=0;i<=Segments;i++)
             Round(tail[i],Plume?plumeRadius[i]:4.55-2.72*Math.Pow((double)i/Segments,.9),Tail+i);
+        if(isCaTo)
+        {
+            V basePos=tail[0]-body.nose*5.5-body.up*4.5;
+            Round(basePos+body.side*3.2,3.4,Gems);
+            Round(basePos-body.side*3.2,3.4,Gems);
+        }
         Spine();
         if(coat==Cameo)Ruff();
         for(int leg=0;leg<4;leg++)DrawLeg(leg);
@@ -334,7 +341,8 @@ internal sealed partial class Cat : IDisposable
     public void Draw(Graphics g,int id,Posture pose,double clock)
     {
         p=pose;
-        coat=id;beat=clock;
+        isCaTo=(id==CaTo);
+        coat=isCaTo?0:id;beat=clock;
         Clear();
         Solve();
         Palette();
