@@ -297,9 +297,14 @@ internal sealed partial class Cat : IDisposable
             Round(tail[i],Plume?plumeRadius[i]:4.55-2.72*Math.Pow((double)i/Segments,.9),Tail+i);
         if(isCaTo)
         {
-            V basePos=tail[0]-body.nose*5.5-body.up*4.5;
-            Round(basePos+body.side*3.2,3.4,Gems);
-            Round(basePos-body.side*3.2,3.4,Gems);
+            double swayX=Math.Sin(beat*5.2+p.yaw*1.8)*1.15;
+            double bobY=Math.Abs(Math.Sin(beat*5.2))*0.55;
+            double swayZ=Math.Cos(beat*4.1+p.pitch*1.5)*0.65;
+            V basePos=tail[0]-body.nose*(5.2+swayZ)-body.up*(5.6+bobY)+body.side*swayX;
+            Axes droopL=body.Turn(0,0.22,-0.12+swayX*0.08);
+            Axes droopR=body.Turn(0,0.22,0.12+swayX*0.08);
+            Oval(basePos+body.side*2.75,droopL,2.55,3.85,2.95,Gems);
+            Oval(basePos-body.side*2.75,droopR,2.55,3.85,2.95,Gems);
         }
         Spine();
         if(coat==Cameo)Ruff();
