@@ -73,7 +73,44 @@ internal static class Catalog
         foreach(var p in FusionChecks.Gallery())
         {
             string file = Path.Combine(target, $"partner-{p.Kind}-{p.Id}.png");
-            if (p.Kind==0)
+            if (p.Kind==0 && p.Id==Cat.CaTo)
+            {
+                using var raw = new Bitmap(210 * 2, 198 * 2);
+                using (var rg = Graphics.FromImage(raw))
+                {
+                    PenKit.Quality(rg);
+                    rg.TranslateTransform(210, 278);
+                    rg.ScaleTransform(2, 2);
+                    using var c = new Cat(2);
+                    var pose = Posture.Stand();
+                    pose.yaw = Math.PI * 0.88;
+                    pose.pitch = 0.08;
+                    pose.look = new V(0.3, 0.1, 0);
+                    pose.Tail(1.15, 0.25, 0.45, 0.3);
+                    c.Draw(rg, Cat.CaTo, pose, 0.25);
+                }
+                int minX = raw.Native.Width, minY = raw.Native.Height, maxX = 0, maxY = 0;
+                for (int y = 0; y < raw.Native.Height; y++)
+                    for (int x = 0; x < raw.Native.Width; x++)
+                        if (raw.Native.GetPixel(x, y).Alpha > 10)
+                        {
+                            if (x < minX) minX = x; if (x > maxX) maxX = x;
+                            if (y < minY) minY = y; if (y > maxY) maxY = y;
+                        }
+                int cw = Math.Max(1, maxX - minX + 1), ch = Math.Max(1, maxY - minY + 1);
+                using var b = new Bitmap(312, 312);
+                using (var g = Graphics.FromImage(b))
+                {
+                    PenKit.Quality(g);
+                    float targetSize = 264f;
+                    float scale = targetSize / Math.Max(cw, ch);
+                    float dw = cw * scale, dh = ch * scale;
+                    float dx = (312f - dw) * 0.5f, dy = (312f - dh) * 0.5f;
+                    g.Canvas.DrawBitmap(raw.Native, SKRect.Create(minX, minY, cw, ch), SKRect.Create(dx, dy, dw, dh));
+                }
+                Png(b.Native, file);
+            }
+            else if (p.Kind==0)
             {
                 using var input = assembly.GetManifestResourceStream($"cat{p.Id}.png");
                 using var output = File.Create(file);
