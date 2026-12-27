@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Windows.Forms;
@@ -709,7 +709,7 @@ partial class DesktopCat : Form
                 float[] testDpis = { 1f, 1.25f, 1.5f, 1.75f, 2f };
                 for (int id = 0; id < Locale.Count; id++)
                 {
-                    using (var snap = studio.Snapshot(new StudioWindow.State { Coat = id % Cat.CoatCount, Size = 1, VolumeIndex = 2, Lang = id, CursorToy = (id + 1) % CursorToys.Custom, Yarn = true, HideFromCapture = true, LaserTrail = true, ToyReaction = true, Dpi = testDpis[id] }, id % 4, id % 2 == 1))
+                    using (var snap = studio.Snapshot(new StudioWindow.State { Coat = id % Cat.CoatCount, Size = 1, VolumeIndex = 2, Lang = id, CursorToy = (id + 1) % CursorToys.Custom, Yarn = true, HideFromCapture = true, LaserTrail = true, ToyReaction = true, Dpi = testDpis[id % testDpis.Length] }, id % 4, id % 2 == 1))
                     {
                         if (snap.Width < 700 || snap.GetPixel(snap.Width / 2, snap.Height / 2).A < 200)
                             throw new InvalidDataException("StudioWindow render failed for locale " + id);

@@ -356,7 +356,8 @@ internal sealed partial class Cat
     public unsafe void DrawDirect(IntPtr dibPixels, int side, Graphics g, float drawX, float drawY, float unit, int id, Posture pose, double clock)
     {
         p = pose;
-        coat = id; beat = clock;
+        isCaTo = (id == CaTo);
+        coat = isCaTo ? 0 : id; beat = clock;
         Clear();
         Solve();
         Palette();
